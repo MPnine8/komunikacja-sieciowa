@@ -1,0 +1,26 @@
+najpierw stworzylem klase client i server
+
+Server:
+- dostaje taki sam serversocket (port) jak client
+- tworzy nowa instancje klast messagebroker i odbiera polaczenia z klientem ktore dalej przekazuje do clienthandler
+ktory zajmuje sie calym przesylem wiadomosci pomiedzy serwerem a klientem
+- odpala nowy wątek
+
+Client:
+- najpierw wybiera role za pomocą enumów - Consumer / Publisher
+- dostaje socket z portem jak server
+- przypisuje zmienna typu Role do wybranej roli
+- wypisuje role w mainie
+- tworze Printwritera i bufferedreadera
+- w petli wypisuje wiadomosc i odczytuje od serwera
+
+ClientHandler:
+- ma zaimplementowane runnable
+- odpowiada za cala komunikacje client - serwer
+- ma w kostruktorze dwa pola - socket i messagebroker
+- odczytuje role jaka client wybierze - czy to publisher czy consumer i dodaje do listy
+- odpowiada na wiadomosci klientow
+
+MessageBroker:
+- przechowuje liste clienthandler
+- posiada metody dodawania usuwania i informowania o ilosci klientow
